@@ -2,6 +2,7 @@
 
 import sys
 from parse_temps import parse_raw_temps
+from interpolation import write_interpolation
 
 def main():
     """
@@ -30,6 +31,12 @@ def main():
         times.append(time)
         for core_idx, reading in enumerate(raw_core_data):
             core_data[core_idx].append(reading)
+
+    # ----------------------------------------------------------------------
+    # Generating piecewise linear interpolation files
+    # ----------------------------------------------------------------------
+    for core_idx, core_readings in enumerate(core_data):
+        write_interpolation(core_readings, times, core_idx)
 
     # ----------------------------------------------------------------------
     # Outputting in a table format
