@@ -1,4 +1,8 @@
-# TeamCopper-InvoiceAI-2025
-Website for Team Copper CS 410 Fall 2025, InvoiceAI project.
+# Overview
+This program will take in temperature readings of 4 CPU cores and output the data. 
 
-- [About Us](about.md)
+## Usage
+1. Navigate to the project directory.
+2. Run the main method 
+    ```bash 
+    python project\package\parse_temps_demo.py <path\to\input_file>
