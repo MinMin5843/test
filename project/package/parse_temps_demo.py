@@ -3,6 +3,7 @@
 import sys
 from parse_temps import parse_raw_temps
 from interpolation import write_interpolation
+from least_squares_approximation import least_squares_fit
 
 def main():
     """
@@ -33,10 +34,16 @@ def main():
             core_data[core_idx].append(reading)
 
     # ----------------------------------------------------------------------
-    # Generating piecewise linear interpolation files
+    # Generating piecewise linear interpolation  and least squares 
+    # approximation output files
     # ----------------------------------------------------------------------
     for core_idx, core_readings in enumerate(core_data):
         write_interpolation(core_readings, times, core_idx)
+        b, m = least_squares_fit(times, core_readings)
+        filename = f"core_{core_idx}_interpolation.txt"
+        with open(filename, "a") as f:
+            f.write(f"{times[0]:>6.0f} <= x <= {times[-1]:>7.0f} ; "
+                f"y = {b:>10.4f} + {m:>10.4f} x ; least squares approximation\n")
 
     # ----------------------------------------------------------------------
     # Outputting in a table format
